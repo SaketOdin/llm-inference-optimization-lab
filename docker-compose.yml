@@ -11,7 +11,7 @@ services:
     environment:
       LIO_SERVE_ENGINE: ${LIO_SERVE_ENGINE:-fake}          # "hf" downloads and serves a real model on CPU
       LIO_SERVE_MODEL: ${LIO_SERVE_MODEL:-Qwen/Qwen2.5-0.5B-Instruct}
-      LIO_SERVE_PRECISION: ${LIO_SERVE_PRECISION:-int8-dynamic}
+      LIO_SERVE_PRECISION: ${LIO_SERVE_PRECISION:-bf16}
     volumes:
       - hf-cache:/home/app/.cache/huggingface
 

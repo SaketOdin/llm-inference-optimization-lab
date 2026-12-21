@@ -26,15 +26,22 @@ gate fails if anything claims a GPU number on a machine without one."
 A separate 1-token call measures a different request (different cache state, extra overhead). The
 streamer timestamps the real first token of the same call that produces the full output.
 
-**Why can int8 be slower than fp32 on CPU?**
-Dynamic quantization quantizes activations on every call, and the speedup depends on the int8 GEMM
-kernels for that CPU (fbgemm/oneDNN on x86). Under emulation, or on CPUs without the relevant
-instructions, the overhead can outweigh the gain. Memory bandwidth savings matter most for large
-models; for 0.5B the embedding table (kept fp32) is a large share of the weights.
+**What surprised you?**
+PyTorch dynamic int8 was the fastest variant in one run and completely broke Qwen2.5-0.5B: perplexity
+24.5 -> 307.7, QA accuracy 0/24. Weight-only int8 was near-lossless (24.6), so per-tensor dynamic
+*activation* quantization is the culprit, not 8-bit weights. Qwen2.5's large activation outliers are
+a likely reason, though I did not verify that. Lesson: never ship a speed number without the quality
+number next to it. Backends and qconfigs I ruled out are in ADR 0002.
+
+**Why are some of your speed numbers inconsistent between runs?**
+The laptop was loaded and torch ran under x64 emulation on ARM. bf16 decode measured 6.9 tok/s in one
+run and 15.5 in the next. Quality numbers reproduced exactly. I report both and say speed deltas under
+~2x are not reliable on that machine.
 
 **Why did prefix caching help so much?**
-TTFT is dominated by prefill, which is linear-to-quadratic in prompt length. With a ~200-400 token
-shared system prompt, reusing its KV cache leaves only the user turn to prefill. Correctness check:
+TTFT is dominated by prefill, which is linear-to-quadratic in prompt length. With a 587-token
+shared system prompt, reusing its KV cache leaves only the user turn to prefill: median TTFT went
+from 6.89 s to 0.91 s (7.6x). Correctness check:
 greedy outputs with and without the cache are compared (`output_match_rate`).
 
 **Why not just use vLLM?**

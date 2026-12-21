@@ -5,7 +5,7 @@ data:
   LIO_ENV: prod
   LIO_SERVE_ENGINE: hf
   LIO_SERVE_MODEL: Qwen/Qwen2.5-0.5B-Instruct
-  LIO_SERVE_PRECISION: int8-dynamic      # pick from the benchmark report (see README)
+  LIO_SERVE_PRECISION: bf16              # best CPU config in the README run: fp32 quality, half the memory
   LIO_SERVE_MAX_NEW_TOKENS: "128"
   LIO_SERVE_PREFIX_CACHE: "true"
   LIO_TORCH_THREADS: "2"                 # match the CPU limit below; oversubscription hurts latency

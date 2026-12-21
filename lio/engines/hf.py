@@ -23,7 +23,7 @@ from typing import Any
 
 from lio.domain import BatchResult, ChatPrompt, EngineInfo, GenerationResult
 
-PRECISIONS = ("fp32", "bf16", "int8-dynamic")
+PRECISIONS = ("fp32", "bf16", "int8-dynamic", "int8-dynamic-body", "int8-weight-only")
 
 
 class TimingStreamer:
@@ -224,9 +224,21 @@ class HFEngine:
         if not load_kwargs:
             model = model.to(self.device)
         model.eval()
-        if precision == "int8-dynamic":
-            quantize_dynamic = torch.ao.quantization.quantize_dynamic
-            model = quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8)
+        if precision in ("int8-dynamic", "int8-dynamic-body"):
+            # "int8-dynamic": every nn.Linear, including the output projection (lm_head).
+            # "int8-dynamic-body": decoder Linears only; lm_head stays fp32 (it maps to a 150k vocab
+            # and per-tensor int8 there costs far more quality than it saves).
+            linear = torch.nn.Linear
+            spec: Any = {linear}
+            if precision == "int8-dynamic-body":
+                spec = {
+                    n for n, m in model.named_modules() if isinstance(m, linear) and not n.endswith("lm_head")
+                }
+            model = torch.ao.quantization.quantize_dynamic(model, spec, dtype=torch.qint8)
+        elif precision == "int8-weight-only":
+            from lio.engines.woq import quantize_weight_only_int8
+
+            model = quantize_weight_only_int8(model)
         return model
 
     # ------------------------------------------------------------------ port

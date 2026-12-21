@@ -25,7 +25,7 @@ class Settings(BaseSettings):
     # --- Serving (FastAPI mini-server). "fake" needs no model; "hf" loads a real model on CPU.
     serve_engine: Literal["fake", "hf"] = "fake"
     serve_model: str = "Qwen/Qwen2.5-0.5B-Instruct"
-    serve_precision: Literal["fp32", "bf16", "int8-dynamic"] = "fp32"
+    serve_precision: Literal["fp32", "bf16", "int8-dynamic", "int8-weight-only"] = "bf16"
     serve_max_new_tokens: int = 128
     serve_prefix_cache: bool = True
     serve_system_prompt: str = "You are a concise, helpful assistant."

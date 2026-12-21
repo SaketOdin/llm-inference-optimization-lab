@@ -72,3 +72,28 @@ def test_int8_dynamic_is_smaller() -> None:
     int8 = HFEngine(TINY, precision="int8-dynamic")
     assert int8.info.size_on_disk_bytes < fp32.info.size_on_disk_bytes  # type: ignore[operator]
     assert math.isfinite(int8.perplexity("one two three four five six", 16))
+
+
+def test_weight_only_int8_is_close_to_fp32() -> None:
+    import torch
+
+    from lio.engines.woq import make_woq_linear
+
+    torch.manual_seed(0)
+    lin = torch.nn.Linear(64, 32)
+    q = make_woq_linear(lin)
+    x = torch.randn(4, 64)
+    assert q.qweight.dtype == torch.int8
+    rel = (q(x) - lin(x)).norm() / lin(x).norm()
+    assert rel < 0.02  # per-channel int8 weights: well under 2% relative error
+
+
+def test_weight_only_engine_keeps_lm_head_fp32() -> None:
+    import torch
+
+    from lio.engines.hf import HFEngine
+
+    e = HFEngine(TINY, precision="int8-weight-only")
+    assert isinstance(e.model.lm_head, torch.nn.Linear)
+    assert any(type(m).__name__ == "WeightOnlyInt8Linear" for m in e.model.modules())
+    assert math.isfinite(e.perplexity("one two three four five six", 16))

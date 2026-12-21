@@ -1,4 +1,4 @@
-# The real CPU benchmark used for the README numbers. Takes ~10-15 minutes on a laptop.
+# The real CPU benchmark used for the README numbers. Took ~18 minutes on the author's laptop.
 name: cpu-qwen0.5b
 description: Qwen2.5-0.5B-Instruct on CPU; speculative pair SmolLM2-360M (target) / 135M (draft)
 seed: 1234
@@ -14,7 +14,8 @@ experiments:
     variants:
       - { name: hf-fp32, kind: hf, precision: fp32 }
       - { name: hf-bf16, kind: hf, precision: bf16 }
-      - { name: hf-int8-dynamic, kind: hf, precision: int8-dynamic }
+      - { name: hf-int8-dynamic, kind: hf, precision: int8-dynamic }          # W8A8, activations quantized per call
+      - { name: hf-int8-weight-only, kind: hf, precision: int8-weight-only }  # W8A32, per-channel weights
       # llama.cpp GGUF path (needs the [gguf] extra; recorded as not_run if the backend cannot start)
       - { name: gguf-f16, kind: gguf, precision: F16, repo: Qwen/Qwen2.5-0.5B-Instruct-GGUF, file: qwen2.5-0.5b-instruct-fp16.gguf }
       - { name: gguf-q8_0, kind: gguf, precision: Q8_0, repo: Qwen/Qwen2.5-0.5B-Instruct-GGUF, file: qwen2.5-0.5b-instruct-q8_0.gguf }

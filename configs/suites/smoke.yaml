@@ -14,7 +14,8 @@ experiments:
   quantization:
     variants:
       - { name: hf-fp32, kind: hf, precision: fp32 }
-      - { name: hf-int8-dynamic, kind: hf, precision: int8-dynamic }
+      - { name: hf-int8-dynamic, kind: hf, precision: int8-dynamic }          # W8A8, activations quantized per call
+      - { name: hf-int8-weight-only, kind: hf, precision: int8-weight-only }  # W8A32, per-channel weights
       - { name: gpu-bnb-nf4, kind: bnb4 }          # exercises the not_run path on CPU
   batching:
     batch_sizes: [1, 2]

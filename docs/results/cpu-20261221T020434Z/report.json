@@ -1,0 +1,1439 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261221T020434Z",
+  "created_at": "2026-12-21T02:04:34+00:00",
+  "suite": "cpu-qwen0.5b",
+  "seed": 1234,
+  "hardware": {
+    "cpu_model": "Snapdragon(R) X 12-core X1E80100 @ 3.40 GHz",
+    "physical_cores": 12,
+    "logical_cores": 12,
+    "ram_total_gb": 31.6,
+    "os": "Windows 11 (10.0.26300)",
+    "python": "3.13.15",
+    "machine": "ARM64",
+    "python_build": "AMD64 build on ARM64 host (x64 emulation - expect slower numbers than native)",
+    "gpu": "none",
+    "torch_threads": 12,
+    "libraries": {
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1",
+      "accelerate": "1.16.0",
+      "llama-cpp-python": "0.3.38",
+      "numpy": "2.5.5",
+      "psutil": "7.2.2",
+      "pydantic": "2.14.4",
+      "llm-inference-optimization-lab": "0.1.0"
+    }
+  },
+  "settings": {
+    "suite_path": "configs/suites/cpu.yaml",
+    "warmup": 1,
+    "repeats": 3,
+    "max_new_tokens": 32,
+    "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "threads": 0
+  },
+  "results": [
+    {
+      "experiment": "quantization",
+      "variant": "hf-fp32",
+      "status": "ok",
+      "reason": "",
+      "engine": {
+        "name": "hf-fp32",
+        "backend": "transformers",
+        "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "precision": "fp32",
+        "device": "cpu",
+        "size_on_disk_bytes": 1976240795,
+        "notes": ""
+      },
+      "params": {
+        "name": "hf-fp32"
+      },
+      "metrics": {
+        "ttft_s_mean": 0.30420453333257075,
+        "ttft_s_stdev": 0.009043658360812596,
+        "ttft_s_p50": 0.3030958999879658,
+        "ttft_s_p95": 0.3126858500094386,
+        "ttft_s_min": 0.29576629999792203,
+        "ttft_s_max": 0.31375140001182444,
+        "ttft_s_n": 3.0,
+        "latency_s_mean": 4.123680233334501,
+        "latency_s_stdev": 0.041727092863771104,
+        "latency_s_p50": 4.137961800006451,
+        "latency_s_p95": 4.154548440000508,
+        "latency_s_min": 4.076687499997206,
+        "latency_s_max": 4.156391399999848,
+        "latency_s_n": 3.0,
+        "decode_tps_mean": 8.116790098420372,
+        "decode_tps_stdev": 0.07753849265190167,
+        "decode_tps_p50": 8.106248547423949,
+        "decode_tps_p95": 8.189778908523067,
+        "decode_tps_min": 8.045061688080867,
+        "decode_tps_max": 8.199060059756302,
+        "decode_tps_n": 3.0,
+        "e2e_tps_mean": 7.760590733758448,
+        "e2e_tps_stdev": 0.07889198192959149,
+        "e2e_tps_p50": 7.733275836415434,
+        "e2e_tps_p95": 7.837886738597556,
+        "e2e_tps_min": 7.698986192686563,
+        "e2e_tps_max": 7.849510172173347,
+        "e2e_tps_n": 3.0,
+        "new_tokens_mean": 32.0,
+        "prompt_tokens": 31.0,
+        "load_s": 8.04201939998893,
+        "peak_rss_mb": 2786.671875,
+        "rss_delta_mb": 2513.72265625,
+        "size_mb": 1884.690089225769
+      },
+      "quality": {
+        "perplexity": 24.471636974437473,
+        "qa_accuracy": 0.875,
+        "qa_agreement_vs_baseline": 1.0,
+        "ppl_delta_pct": 0.0,
+        "qa_accuracy_delta": 0.0
+      },
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "quantization",
+      "variant": "hf-bf16",
+      "status": "ok",
+      "reason": "",
+      "engine": {
+        "name": "hf-bf16",
+        "backend": "transformers",
+        "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "precision": "bf16",
+        "device": "cpu",
+        "size_on_disk_bytes": 988175259,
+        "notes": ""
+      },
+      "params": {
+        "name": "hf-bf16",
+        "precision": "bf16"
+      },
+      "metrics": {
+        "ttft_s_mean": 1.3815462666680105,
+        "ttft_s_stdev": 0.5940858421072087,
+        "ttft_s_p50": 1.0938733000075445,
+        "ttft_s_p95": 1.9676240800152298,
+        "ttft_s_min": 0.9860579999804031,
+        "ttft_s_max": 2.064707500016084,
+        "ttft_s_n": 3.0,
+        "latency_s_mean": 5.505080799999026,
+        "latency_s_stdev": 1.9086153573917273,
+        "latency_s_p50": 5.577747000003001,
+        "latency_s_p95": 7.196467469993513,
+        "latency_s_min": 3.5611701000016183,
+        "latency_s_max": 7.376325299992459,
+        "latency_s_n": 3.0,
+        "decode_tps_mean": 8.262746340694404,
+        "decode_tps_stdev": 3.313814146550065,
+        "decode_tps_p50": 6.9136648518961215,
+        "decode_tps_p95": 11.525846273378306,
+        "decode_tps_min": 5.836263294421877,
+        "decode_tps_max": 12.038310875765216,
+        "decode_tps_n": 3.0,
+        "e2e_tps_mean": 6.3536991695701515,
+        "e2e_tps_stdev": 2.3843708185997428,
+        "e2e_tps_p50": 5.737083449640649,
+        "e2e_tps_p95": 8.660937876624715,
+        "e2e_tps_min": 4.338203468335746,
+        "e2e_tps_max": 8.985810590734056,
+        "e2e_tps_n": 3.0,
+        "new_tokens_mean": 32.0,
+        "prompt_tokens": 31.0,
+        "load_s": 3.3484167999995407,
+        "peak_rss_mb": 3486.01171875,
+        "rss_delta_mb": 1036.1015625,
+        "size_mb": 942.397364616394
+      },
+      "quality": {
+        "perplexity": 24.39638875810727,
+        "qa_accuracy": 0.875,
+        "qa_agreement_vs_baseline": 0.9583333333333334,
+        "ppl_delta_pct": -0.3074915519905945,
+        "qa_accuracy_delta": 0.0
+      },
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "quantization",
+      "variant": "hf-int8-dynamic",
+      "status": "ok",
+      "reason": "",
+      "engine": {
+        "name": "hf-int8-dynamic",
+        "backend": "transformers",
+        "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "precision": "int8-dynamic",
+        "device": "cpu",
+        "size_on_disk_bytes": 1039026561,
+        "notes": ""
+      },
+      "params": {
+        "name": "hf-int8-dynamic",
+        "precision": "int8-dynamic"
+      },
+      "metrics": {
+        "ttft_s_mean": 1.0025103999942075,
+        "ttft_s_stdev": 0.09278523913477335,
+        "ttft_s_p50": 1.0213534999929834,
+        "ttft_s_p95": 1.0781203699996695,
+        "ttft_s_min": 0.9017498999892268,
+        "ttft_s_max": 1.0844278000004124,
+        "ttft_s_n": 3.0,
+        "latency_s_mean": 7.163130799987509,
+        "latency_s_stdev": 1.0951584667143974,
+        "latency_s_p50": 7.681457899976522,
+        "latency_s_p95": 7.880759479987319,
+        "latency_s_min": 5.905030399997486,
+        "latency_s_max": 7.902904099988518,
+        "latency_s_n": 3.0,
+        "decode_tps_mean": 5.155538296947778,
+        "decode_tps_stdev": 1.0325036056951444,
+        "decode_tps_p50": 4.572468312803161,
+        "decode_tps_p95": 6.1701554800843095,
+        "decode_tps_min": 4.546470301591292,
+        "decode_tps_max": 6.347676276448882,
+        "decode_tps_n": 3.0,
+        "e2e_tps_mean": 4.54470956573132,
+        "e2e_tps_stdev": 0.759497586048223,
+        "e2e_tps_p50": 4.1658758554281485,
+        "e2e_tps_p95": 5.29378516948959,
+        "e2e_tps_min": 4.049144415158282,
+        "e2e_tps_max": 5.4191084266075285,
+        "e2e_tps_n": 3.0,
+        "new_tokens_mean": 32.0,
+        "prompt_tokens": 31.0,
+        "load_s": 18.715845500002615,
+        "peak_rss_mb": 5386.359375,
+        "rss_delta_mb": 4800.16015625,
+        "size_mb": 990.8929452896118
+      },
+      "quality": {
+        "perplexity": 307.6804066626702,
+        "qa_accuracy": 0.0,
+        "qa_agreement_vs_baseline": 0.0,
+        "ppl_delta_pct": 1157.2939316812613,
+        "qa_accuracy_delta": -0.875
+      },
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "quantization",
+      "variant": "gguf-f16",
+      "status": "not_run",
+      "reason": "llama.cpp backend failed to initialise on this CPU: [WinError -1073741795] Windows Error 0xc000001d",
+      "engine": null,
+      "params": {
+        "name": "gguf-f16",
+        "kind": "gguf",
+        "precision": "F16",
+        "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+        "file": "qwen2.5-0.5b-instruct-fp16.gguf"
+      },
+      "metrics": {},
+      "quality": {},
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "quantization",
+      "variant": "gguf-q8_0",
+      "status": "not_run",
+      "reason": "llama.cpp backend failed to initialise on this CPU: [WinError -529697949] Windows Error 0xe06d7363",
+      "engine": null,
+      "params": {
+        "name": "gguf-q8_0",
+        "kind": "gguf",
+        "precision": "Q8_0",
+        "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+        "file": "qwen2.5-0.5b-instruct-q8_0.gguf"
+      },
+      "metrics": {},
+      "quality": {},
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "quantization",
+      "variant": "gguf-q4_k_m",
+      "status": "not_run",
+      "reason": "llama.cpp backend failed to initialise on this CPU: [WinError -529697949] Windows Error 0xe06d7363",
+      "engine": null,
+      "params": {
+        "name": "gguf-q4_k_m",
+        "kind": "gguf",
+        "precision": "Q4_K_M",
+        "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+        "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+      },
+      "metrics": {},
+      "quality": {},
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "quantization",
+      "variant": "gpu-bnb-nf4",
+      "status": "not_run",
+      "reason": "requires a CUDA GPU; none detected (CPU-only machine)",
+      "engine": null,
+      "params": {
+        "name": "gpu-bnb-nf4",
+        "kind": "bnb4"
+      },
+      "metrics": {},
+      "quality": {},
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "quantization",
+      "variant": "gpu-gptq-int4",
+      "status": "not_run",
+      "reason": "requires a CUDA GPU; none detected (CPU-only machine)",
+      "engine": null,
+      "params": {
+        "name": "gpu-gptq-int4",
+        "kind": "gptq",
+        "model": "Qwen/Qwen2.5-0.5B-Instruct-GPTQ-Int4",
+        "precision": "gptq-int4"
+      },
+      "metrics": {},
+      "quality": {},
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "quantization",
+      "variant": "gpu-awq-int4",
+      "status": "not_run",
+      "reason": "requires a CUDA GPU; none detected (CPU-only machine)",
+      "engine": null,
+      "params": {
+        "name": "gpu-awq-int4",
+        "kind": "awq",
+        "model": "Qwen/Qwen2.5-0.5B-Instruct-AWQ",
+        "precision": "awq-int4"
+      },
+      "metrics": {},
+      "quality": {},
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "batching",
+      "variant": "static-measured-b1",
+      "status": "ok",
+      "reason": "",
+      "engine": {
+        "name": "hf-fp32",
+        "backend": "transformers",
+        "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "precision": "fp32",
+        "device": "cpu",
+        "size_on_disk_bytes": 1976240795,
+        "notes": ""
+      },
+      "params": {
+        "batch_size": 1,
+        "new_tokens": 32
+      },
+      "metrics": {
+        "latency_s_mean": 6.932832066658496,
+        "latency_s_stdev": 0.7381151513228018,
+        "latency_s_p50": 7.204248399997596,
+        "latency_s_p95": 7.467555909999646,
+        "latency_s_min": 6.097435499978019,
+        "latency_s_max": 7.496812299999874,
+        "latency_s_n": 3.0,
+        "throughput_tps_mean": 4.652804134084769,
+        "throughput_tps_stdev": 0.5227828737464515,
+        "throughput_tps_p50": 4.441823521800092,
+        "throughput_tps_p95": 5.167479548206735,
+        "throughput_tps_min": 4.268480884868964,
+        "throughput_tps_max": 5.248107995585252,
+        "throughput_tps_n": 3.0,
+        "prefill_s_p50": 0.5633535999804735,
+        "decode_step_s": 0.21422241290377814
+      },
+      "quality": {},
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "batching",
+      "variant": "static-measured-b2",
+      "status": "ok",
+      "reason": "",
+      "engine": {
+        "name": "hf-fp32",
+        "backend": "transformers",
+        "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "precision": "fp32",
+        "device": "cpu",
+        "size_on_disk_bytes": 1976240795,
+        "notes": ""
+      },
+      "params": {
+        "batch_size": 2,
+        "new_tokens": 32
+      },
+      "metrics": {
+        "latency_s_mean": 6.096606466666951,
+        "latency_s_stdev": 0.7170167944980604,
+        "latency_s_p50": 5.97401780000655,
+        "latency_s_p95": 6.777714739993098,
+        "latency_s_min": 5.448787200002698,
+        "latency_s_max": 6.867014399991604,
+        "latency_s_n": 3.0,
+        "throughput_tps_mean": 10.592902529014198,
+        "throughput_tps_stdev": 1.2173638229192325,
+        "throughput_tps_p50": 10.713058136507366,
+        "throughput_tps_p95": 11.642465575582984,
+        "throughput_tps_min": 9.319916381721619,
+        "throughput_tps_max": 11.745733068813609,
+        "throughput_tps_n": 3.0,
+        "prefill_s_p50": 0.9708146000048146,
+        "decode_step_s": 0.1613936516129592
+      },
+      "quality": {},
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "batching",
+      "variant": "static-measured-b4",
+      "status": "ok",
+      "reason": "",
+      "engine": {
+        "name": "hf-fp32",
+        "backend": "transformers",
+        "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "precision": "fp32",
+        "device": "cpu",
+        "size_on_disk_bytes": 1976240795,
+        "notes": ""
+      },
+      "params": {
+        "batch_size": 4,
+        "new_tokens": 32
+      },
+      "metrics": {
+        "latency_s_mean": 12.94987619999059,
+        "latency_s_stdev": 1.3710970765831816,
+        "latency_s_p50": 12.738548299996182,
+        "latency_s_p95": 14.246785849996376,
+        "latency_s_min": 11.696712499979185,
+        "latency_s_max": 14.414367799996398,
+        "latency_s_n": 3.0,
+        "throughput_tps_mean": 9.957171754126366,
+        "throughput_tps_stdev": 1.034618943637895,
+        "throughput_tps_p50": 10.048240740276375,
+        "throughput_tps_p95": 10.853745298705514,
+        "throughput_tps_min": 8.880028716905086,
+        "throughput_tps_max": 10.94324580519764,
+        "throughput_tps_n": 3.0,
+        "prefill_s_p50": 1.9281375000136904,
+        "decode_step_s": 0.3487229290316933
+      },
+      "quality": {},
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "batching",
+      "variant": "static-measured-b8",
+      "status": "ok",
+      "reason": "",
+      "engine": {
+        "name": "hf-fp32",
+        "backend": "transformers",
+        "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "precision": "fp32",
+        "device": "cpu",
+        "size_on_disk_bytes": 1976240795,
+        "notes": ""
+      },
+      "params": {
+        "batch_size": 8,
+        "new_tokens": 32
+      },
+      "metrics": {
+        "latency_s_mean": 31.14260030001363,
+        "latency_s_stdev": 1.469104126736086,
+        "latency_s_p50": 30.375230900011957,
+        "latency_s_p95": 32.59035995001032,
+        "latency_s_min": 30.216084600018803,
+        "latency_s_max": 32.83648540001013,
+        "latency_s_n": 3.0,
+        "throughput_tps_mean": 8.232144718027993,
+        "throughput_tps_stdev": 0.37818595610528166,
+        "throughput_tps_p50": 8.427919473030219,
+        "throughput_tps_p95": 8.467869883438288,
+        "throughput_tps_min": 7.796205863125686,
+        "throughput_tps_max": 8.472308817928074,
+        "throughput_tps_n": 3.0,
+        "prefill_s_p50": 2.1425942000059877,
+        "decode_step_s": 0.9107302161292248
+      },
+      "quality": {},
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "batching",
+      "variant": "static-measured-curve",
+      "status": "ok",
+      "reason": "",
+      "engine": {
+        "name": "hf-fp32",
+        "backend": "transformers",
+        "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "precision": "fp32",
+        "device": "cpu",
+        "size_on_disk_bytes": 1976240795,
+        "notes": ""
+      },
+      "params": {
+        "new_tokens": 32
+      },
+      "metrics": {},
+      "quality": {},
+      "series": {
+        "batch_size": [
+          1.0,
+          2.0,
+          4.0,
+          8.0
+        ],
+        "throughput_tps": [
+          4.441823521800092,
+          10.713058136507366,
+          10.048240740276375,
+          8.427919473030219
+        ],
+        "latency_s": [
+          7.204248399997596,
+          5.97401780000655,
+          12.738548299996182,
+          30.375230900011957
+        ]
+      },
+      "simulated": false
+    },
+    {
+      "experiment": "batching",
+      "variant": "sim-static",
+      "status": "ok",
+      "reason": "",
+      "engine": null,
+      "params": {
+        "n_requests": 200,
+        "arrival_rates": [
+          0.05,
+          0.1,
+          0.2,
+          0.4
+        ],
+        "max_batch": 8,
+        "static_timeout_s": 2.0,
+        "output_tokens_min": 16,
+        "output_tokens_max": 96,
+        "calibration_step_s": {
+          "1": 0.21422241290377814,
+          "2": 0.1613936516129592,
+          "4": 0.3487229290316933,
+          "8": 0.9107302161292248
+        },
+        "calibration_prefill_s": {
+          "1": 0.5633535999804735,
+          "2": 0.9708146000048146,
+          "4": 1.9281375000136904,
+          "8": 2.1425942000059877
+        }
+      },
+      "metrics": {
+        "max_rate_throughput_tps": 5.553229089476492,
+        "max_rate_latency_p50": 815.4435478700998,
+        "max_rate_latency_p95": 1499.375147504956
+      },
+      "quality": {},
+      "series": {
+        "rate": [
+          0.05,
+          0.1,
+          0.2,
+          0.4
+        ],
+        "throughput_tps": [
+          2.8456657817305753,
+          5.641023640694821,
+          5.599637129698902,
+          5.553229089476492
+        ],
+        "latency_p50": [
+          17.52758287420805,
+          25.422417597669096,
+          571.7928102454778,
+          815.4435478700998
+        ],
+        "latency_p95": [
+          31.224422692728368,
+          113.24365176667351,
+          1034.419980388876,
+          1499.375147504956
+        ],
+        "ttft_p50": [
+          3.0914409356380474,
+          8.382313277437788,
+          485.27343971320147,
+          728.9241773378235
+        ],
+        "ttft_p95": [
+          15.857255925362974,
+          47.445149947432704,
+          953.364991153375,
+          1416.5897708588095
+        ]
+      },
+      "simulated": true
+    },
+    {
+      "experiment": "batching",
+      "variant": "sim-continuous",
+      "status": "ok",
+      "reason": "",
+      "engine": null,
+      "params": {
+        "n_requests": 200,
+        "arrival_rates": [
+          0.05,
+          0.1,
+          0.2,
+          0.4
+        ],
+        "max_batch": 8,
+        "static_timeout_s": 2.0,
+        "output_tokens_min": 16,
+        "output_tokens_max": 96,
+        "calibration_step_s": {
+          "1": 0.21422241290377814,
+          "2": 0.1613936516129592,
+          "4": 0.3487229290316933,
+          "8": 0.9107302161292248
+        },
+        "calibration_prefill_s": {
+          "1": 0.5633535999804735,
+          "2": 0.9708146000048146,
+          "4": 1.9281375000136904,
+          "8": 2.1425942000059877
+        }
+      },
+      "metrics": {
+        "max_rate_throughput_tps": 8.114448012727225,
+        "max_rate_latency_p50": 485.6374501478773,
+        "max_rate_latency_p95": 881.9018728169186
+      },
+      "quality": {},
+      "series": {
+        "rate": [
+          0.05,
+          0.1,
+          0.2,
+          0.4
+        ],
+        "throughput_tps": [
+          2.8470838002740493,
+          5.670671506880917,
+          8.126542442215872,
+          8.114448012727225
+        ],
+        "latency_p50": [
+          11.986554433381912,
+          15.119160626000753,
+          249.4683140542764,
+          485.6374501478773
+        ],
+        "latency_p95": [
+          20.684873147109602,
+          50.555000732702844,
+          403.2580870161105,
+          881.9018728169186
+        ],
+        "ttft_p50": [
+          0.7775760128843103,
+          0.8460197449757629,
+          201.4659676242406,
+          432.6967613521887
+        ],
+        "ttft_p95": [
+          0.9375943722972693,
+          1.7733942547538821,
+          326.8247837563718,
+          814.4295384762843
+        ]
+      },
+      "simulated": true
+    },
+    {
+      "experiment": "batching",
+      "variant": "vllm",
+      "status": "not_run",
+      "reason": "requires a CUDA GPU; none detected (CPU-only machine)",
+      "engine": null,
+      "params": {
+        "name": "vllm",
+        "kind": "vllm",
+        "engine_args": {
+          "enable_prefix_caching": true,
+          "max_num_seqs": 64
+        }
+      },
+      "metrics": {},
+      "quality": {},
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "kv_cache",
+      "variant": "no-prefix-cache",
+      "status": "ok",
+      "reason": "",
+      "engine": {
+        "name": "hf-fp32",
+        "backend": "transformers",
+        "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "precision": "fp32",
+        "device": "cpu",
+        "size_on_disk_bytes": 1976240795,
+        "notes": ""
+      },
+      "params": {
+        "system_prompt_tokens_cached": 587,
+        "queries": 3,
+        "max_new_tokens": 8
+      },
+      "metrics": {
+        "ttft_s_mean": 8.241015122223567,
+        "ttft_s_stdev": 2.735209810897055,
+        "ttft_s_p50": 6.893062399991322,
+        "ttft_s_p95": 12.809334540006237,
+        "ttft_s_min": 6.0955800999945495,
+        "ttft_s_max": 14.574623900000006,
+        "ttft_s_n": 9.0,
+        "latency_s_mean": 10.114763422215926,
+        "latency_s_stdev": 2.903403355872072,
+        "latency_s_p50": 8.7421919000044,
+        "latency_s_p95": 15.022638279985403,
+        "latency_s_min": 7.565428200003225,
+        "latency_s_max": 16.181048999977065,
+        "latency_s_n": 9.0,
+        "decode_tps_mean": 3.925028427214268,
+        "decode_tps_stdev": 0.8001967826749565,
+        "decode_tps_p50": 4.0701635728798475,
+        "decode_tps_p95": 4.763590040561106,
+        "decode_tps_min": 2.2409884013930412,
+        "decode_tps_max": 4.764385483454823,
+        "decode_tps_n": 9.0,
+        "e2e_tps_mean": 0.8388232206607149,
+        "e2e_tps_stdev": 0.1909621598969509,
+        "e2e_tps_p50": 0.9151023097532295,
+        "e2e_tps_p95": 1.0274353467813733,
+        "e2e_tps_min": 0.49440552340032706,
+        "e2e_tps_max": 1.0574417982047057,
+        "e2e_tps_n": 9.0,
+        "new_tokens_mean": 8.0,
+        "prompt_tokens": 602.0
+      },
+      "quality": {},
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "kv_cache",
+      "variant": "prefix-cache",
+      "status": "ok",
+      "reason": "",
+      "engine": {
+        "name": "hf-fp32",
+        "backend": "transformers",
+        "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "precision": "fp32",
+        "device": "cpu",
+        "size_on_disk_bytes": 1976240795,
+        "notes": ""
+      },
+      "params": {
+        "system_prompt_tokens_cached": 587,
+        "queries": 3,
+        "max_new_tokens": 8
+      },
+      "metrics": {
+        "ttft_s_mean": 0.8755663777733894,
+        "ttft_s_stdev": 0.25558173941604123,
+        "ttft_s_p50": 0.9128048999991734,
+        "ttft_s_p95": 1.2223632600042036,
+        "ttft_s_min": 0.5354018000070937,
+        "ttft_s_max": 1.3648109000059776,
+        "ttft_s_n": 9.0,
+        "latency_s_mean": 2.838896622218373,
+        "latency_s_stdev": 1.299277600238355,
+        "latency_s_p50": 2.351983000000473,
+        "latency_s_p95": 5.0155602199898555,
+        "latency_s_min": 1.8898435000155587,
+        "latency_s_max": 6.0821940999885555,
+        "latency_s_n": 9.0,
+        "decode_tps_mean": 4.27050922274396,
+        "decode_tps_stdev": 1.3069889835450934,
+        "decode_tps_p50": 4.743438266384165,
+        "decode_tps_p95": 5.194452951206662,
+        "decode_tps_min": 1.3541251643452148,
+        "decode_tps_max": 5.195377361006269,
+        "decode_tps_n": 9.0,
+        "e2e_tps_mean": 3.159198039680964,
+        "e2e_tps_stdev": 0.8855538312792941,
+        "e2e_tps_p50": 3.401385129058497,
+        "e2e_tps_p95": 4.045460702232405,
+        "e2e_tps_min": 1.315314813779957,
+        "e2e_tps_max": 4.233154755901289,
+        "e2e_tps_n": 9.0,
+        "new_tokens_mean": 8.0,
+        "prompt_tokens": 602.0,
+        "ttft_speedup_vs_cold": 7.551517744917413,
+        "prefix_build_s": 8.335457200009841
+      },
+      "quality": {
+        "output_match_rate": 1.0
+      },
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "speculative",
+      "variant": "baseline [open]",
+      "status": "ok",
+      "reason": "",
+      "engine": {
+        "name": "target",
+        "backend": "transformers",
+        "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "precision": "fp32",
+        "device": "cpu",
+        "size_on_disk_bytes": 1447400411,
+        "notes": ""
+      },
+      "params": {
+        "target": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "technique": "baseline",
+        "prompt_kind": "open",
+        "max_new_tokens": 48
+      },
+      "metrics": {
+        "ttft_s_mean": 0.7477480666711926,
+        "ttft_s_stdev": 0.4509876367593849,
+        "ttft_s_p50": 0.5859826000232715,
+        "ttft_s_p95": 1.1901750999997602,
+        "ttft_s_min": 0.3999539999931585,
+        "ttft_s_max": 1.257307599997148,
+        "ttft_s_n": 3.0,
+        "latency_s_mean": 8.584870733330414,
+        "latency_s_stdev": 0.4139986855682835,
+        "latency_s_p50": 8.821718899998814,
+        "latency_s_p95": 8.825626339996234,
+        "latency_s_min": 8.106832799996482,
+        "latency_s_max": 8.826060499995947,
+        "latency_s_n": 3.0,
+        "decode_tps_mean": 6.013271021821914,
+        "decode_tps_stdev": 0.37507168442365907,
+        "decode_tps_p50": 6.209741633923266,
+        "decode_tps_p95": 6.245338281181918,
+        "decode_tps_min": 5.580777967331817,
+        "decode_tps_max": 6.249293464210657,
+        "decode_tps_n": 3.0,
+        "e2e_tps_mean": 5.600162569544974,
+        "e2e_tps_stdev": 0.27779708539645387,
+        "e2e_tps_p50": 5.4411164699440215,
+        "e2e_tps_p95": 5.872949809293585,
+        "e2e_tps_min": 5.438439947247364,
+        "e2e_tps_max": 5.920931291443537,
+        "e2e_tps_n": 3.0,
+        "new_tokens_mean": 48.0,
+        "prompt_tokens": 31.0
+      },
+      "quality": {},
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "speculative",
+      "variant": "baseline [grounded]",
+      "status": "ok",
+      "reason": "",
+      "engine": {
+        "name": "target",
+        "backend": "transformers",
+        "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "precision": "fp32",
+        "device": "cpu",
+        "size_on_disk_bytes": 1447400411,
+        "notes": ""
+      },
+      "params": {
+        "target": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "technique": "baseline",
+        "prompt_kind": "grounded",
+        "max_new_tokens": 48
+      },
+      "metrics": {
+        "ttft_s_mean": 3.4430812333206027,
+        "ttft_s_stdev": 3.5783794164577216,
+        "ttft_s_p50": 1.719289500004379,
+        "ttft_s_p95": 6.973305449981125,
+        "ttft_s_min": 1.0528691999788862,
+        "ttft_s_max": 7.557084999978542,
+        "ttft_s_n": 3.0,
+        "latency_s_mean": 12.237871999997878,
+        "latency_s_stdev": 5.305807625362423,
+        "latency_s_p50": 10.841301700012991,
+        "latency_s_p95": 17.37617892999551,
+        "latency_s_min": 7.770037899987074,
+        "latency_s_max": 18.10227639999357,
+        "latency_s_n": 3.0,
+        "decode_tps_mean": 5.535458455616392,
+        "decode_tps_stdev": 1.3126122866537693,
+        "decode_tps_p50": 5.152371973363029,
+        "decode_tps_p95": 6.812533258986272,
+        "decode_tps_min": 4.457007769430626,
+        "decode_tps_max": 6.996995624055521,
+        "decode_tps_n": 3.0,
+        "e2e_tps_mean": 4.418896290561422,
+        "e2e_tps_stdev": 1.7630037063709163,
+        "e2e_tps_p50": 4.427512611326229,
+        "e2e_tps_p95": 6.0025697016671105,
+        "e2e_tps_min": 2.651600215319718,
+        "e2e_tps_max": 6.17757604503832,
+        "e2e_tps_n": 3.0,
+        "new_tokens_mean": 48.0,
+        "prompt_tokens": 110.0
+      },
+      "quality": {},
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "speculative",
+      "variant": "draft:HuggingFaceTB/SmolLM2-135M-Instruct [open]",
+      "status": "ok",
+      "reason": "",
+      "engine": {
+        "name": "target",
+        "backend": "transformers",
+        "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "precision": "fp32",
+        "device": "cpu",
+        "size_on_disk_bytes": 1447400411,
+        "notes": ""
+      },
+      "params": {
+        "target": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "technique": "draft:HuggingFaceTB/SmolLM2-135M-Instruct",
+        "prompt_kind": "open",
+        "max_new_tokens": 48
+      },
+      "metrics": {
+        "ttft_s_mean": 1.182669233327033,
+        "ttft_s_stdev": 0.14860714412059658,
+        "ttft_s_p50": 1.1986899999901652,
+        "ttft_s_p95": 1.3102242099965224,
+        "ttft_s_min": 1.026700799993705,
+        "ttft_s_max": 1.3226168999972288,
+        "ttft_s_n": 3.0,
+        "latency_s_mean": 10.76799436667352,
+        "latency_s_stdev": 0.8680891789999255,
+        "latency_s_p50": 10.410771000024397,
+        "latency_s_p95": 11.623006560013163,
+        "latency_s_min": 10.135512699984247,
+        "latency_s_max": 11.757699400011916,
+        "latency_s_n": 3.0,
+        "decode_tps_mean": 4.93684724700547,
+        "decode_tps_stdev": 0.48437018326973935,
+        "decode_tps_p50": 5.171567238264534,
+        "decode_tps_p95": 5.2503825491556295,
+        "decode_tps_min": 4.379834696830567,
+        "decode_tps_max": 5.259139805921307,
+        "decode_tps_n": 3.0,
+        "e2e_tps_mean": 4.476288134435576,
+        "e2e_tps_stdev": 0.3467881862486256,
+        "e2e_tps_p50": 4.610609531214116,
+        "e2e_tps_p95": 4.723302171571776,
+        "e2e_tps_min": 4.082431296036651,
+        "e2e_tps_max": 4.73582357605596,
+        "e2e_tps_n": 3.0,
+        "new_tokens_mean": 48.0,
+        "prompt_tokens": 31.0,
+        "acceptance_rate": 0.40625,
+        "accepted_per_verify_step": 1.1818181818181819,
+        "speedup_vs_baseline": 0.7993139625586413
+      },
+      "quality": {
+        "output_match_rate": 1.0
+      },
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "speculative",
+      "variant": "draft:HuggingFaceTB/SmolLM2-135M-Instruct [grounded]",
+      "status": "ok",
+      "reason": "",
+      "engine": {
+        "name": "target",
+        "backend": "transformers",
+        "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "precision": "fp32",
+        "device": "cpu",
+        "size_on_disk_bytes": 1447400411,
+        "notes": ""
+      },
+      "params": {
+        "target": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "technique": "draft:HuggingFaceTB/SmolLM2-135M-Instruct",
+        "prompt_kind": "grounded",
+        "max_new_tokens": 48
+      },
+      "metrics": {
+        "ttft_s_mean": 1.6254877000077006,
+        "ttft_s_stdev": 0.03587347877654918,
+        "ttft_s_p50": 1.6340516000054777,
+        "ttft_s_p95": 1.6540789400052744,
+        "ttft_s_min": 1.5861073000123724,
+        "ttft_s_max": 1.656304200005252,
+        "ttft_s_n": 3.0,
+        "latency_s_mean": 6.846802333340747,
+        "latency_s_stdev": 0.13310515340738213,
+        "latency_s_p50": 6.878544700011844,
+        "latency_s_p95": 6.952904500000296,
+        "latency_s_min": 6.700695600011386,
+        "latency_s_max": 6.961166699999012,
+        "latency_s_n": 3.0,
+        "decode_tps_mean": 9.004051865831443,
+        "decode_tps_stdev": 0.18334100370227685,
+        "decode_tps_p50": 8.99996850009889,
+        "decode_tps_p95": 9.170457250509408,
+        "decode_tps_min": 8.822786652395974,
+        "decode_tps_max": 9.189400444999466,
+        "decode_tps_n": 3.0,
+        "e2e_tps_mean": 7.012350502021761,
+        "e2e_tps_stdev": 0.13724049415219802,
+        "e2e_tps_p50": 6.978220262189668,
+        "e2e_tps_p95": 7.144913877388357,
+        "e2e_tps_min": 6.895395853687401,
+        "e2e_tps_max": 7.163435390188212,
+        "e2e_tps_n": 3.0,
+        "new_tokens_mean": 48.0,
+        "prompt_tokens": 110.0,
+        "acceptance_rate": 0.9347826086956522,
+        "accepted_per_verify_step": 8.6,
+        "speedup_vs_baseline": 1.5869009003446966
+      },
+      "quality": {
+        "output_match_rate": 1.0
+      },
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "speculative",
+      "variant": "prompt-lookup:10 [open]",
+      "status": "ok",
+      "reason": "",
+      "engine": {
+        "name": "target",
+        "backend": "transformers",
+        "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "precision": "fp32",
+        "device": "cpu",
+        "size_on_disk_bytes": 1447400411,
+        "notes": ""
+      },
+      "params": {
+        "target": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "technique": "prompt-lookup:10",
+        "prompt_kind": "open",
+        "max_new_tokens": 48
+      },
+      "metrics": {
+        "ttft_s_mean": 0.760230433321946,
+        "ttft_s_stdev": 0.35190686901611595,
+        "ttft_s_p50": 0.6146162999793887,
+        "ttft_s_p95": 1.1068776899919612,
+        "ttft_s_min": 0.5045015999930911,
+        "ttft_s_max": 1.1615733999933582,
+        "ttft_s_n": 3.0,
+        "latency_s_mean": 10.43841423332924,
+        "latency_s_stdev": 1.1716820266297523,
+        "latency_s_p50": 10.344702000002144,
+        "latency_s_p95": 11.523194669987424,
+        "latency_s_min": 9.316402399999788,
+        "latency_s_max": 11.654138299985789,
+        "latency_s_n": 3.0,
+        "decode_tps_mean": 4.881145720165622,
+        "decode_tps_stdev": 0.4294234023853336,
+        "decode_tps_p50": 4.83037883210937,
+        "decode_tps_p95": 5.2833642781662515,
+        "decode_tps_min": 4.479362333992702,
+        "decode_tps_max": 5.333695994394794,
+        "decode_tps_n": 3.0,
+        "e2e_tps_mean": 4.636989449343642,
+        "e2e_tps_stdev": 0.5167542037820649,
+        "e2e_tps_p50": 4.640056330282888,
+        "e2e_tps_p95": 5.10098868133468,
+        "e2e_tps_min": 4.118708630740938,
+        "e2e_tps_max": 5.152203387007102,
+        "e2e_tps_n": 3.0,
+        "new_tokens_mean": 48.0,
+        "prompt_tokens": 31.0,
+        "acceptance_rate": 0.03296703296703297,
+        "accepted_per_verify_step": 0.06666666666666667,
+        "speedup_vs_baseline": 0.8280097928872104
+      },
+      "quality": {
+        "output_match_rate": 1.0
+      },
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "speculative",
+      "variant": "prompt-lookup:10 [grounded]",
+      "status": "ok",
+      "reason": "",
+      "engine": {
+        "name": "target",
+        "backend": "transformers",
+        "model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "precision": "fp32",
+        "device": "cpu",
+        "size_on_disk_bytes": 1447400411,
+        "notes": ""
+      },
+      "params": {
+        "target": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "technique": "prompt-lookup:10",
+        "prompt_kind": "grounded",
+        "max_new_tokens": 48
+      },
+      "metrics": {
+        "ttft_s_mean": 1.4933282666703842,
+        "ttft_s_stdev": 0.26377241802953444,
+        "ttft_s_p50": 1.6432517000066582,
+        "ttft_s_p95": 1.6474988899979508,
+        "ttft_s_min": 1.188762300007511,
+        "ttft_s_max": 1.6479707999969833,
+        "ttft_s_n": 3.0,
+        "latency_s_mean": 6.709707566682482,
+        "latency_s_stdev": 0.521545807782274,
+        "latency_s_p50": 6.955815000022994,
+        "latency_s_p95": 7.051976940009626,
+        "latency_s_min": 6.110646100016311,
+        "latency_s_max": 7.062661600008141,
+        "latency_s_n": 3.0,
+        "decode_tps_mean": 9.025513090472595,
+        "decode_tps_stdev": 0.4625849119549951,
+        "decode_tps_p50": 8.854819061902697,
+        "decode_tps_p95": 9.479752254450903,
+        "decode_tps_min": 8.672530933669943,
+        "decode_tps_max": 9.549189275845148,
+        "decode_tps_n": 3.0,
+        "e2e_tps_mean": 7.184049636592484,
+        "e2e_tps_stdev": 0.5835233961418068,
+        "e2e_tps_p50": 6.900701068076325,
+        "e2e_tps_p95": 7.7596989632201625,
+        "e2e_tps_min": 6.796304667909428,
+        "e2e_tps_max": 7.8551431737917,
+        "e2e_tps_n": 3.0,
+        "new_tokens_mean": 48.0,
+        "prompt_tokens": 110.0,
+        "acceptance_rate": 0.3235294117647059,
+        "accepted_per_verify_step": 2.2,
+        "speedup_vs_baseline": 1.6257565609623639
+      },
+      "quality": {
+        "output_match_rate": 1.0
+      },
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "context",
+      "variant": "ctx-128",
+      "status": "ok",
+      "reason": "",
+      "engine": {
+        "name": "hf-fp32",
+        "backend": "transformers",
+        "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "precision": "fp32",
+        "device": "cpu",
+        "size_on_disk_bytes": 1976240795,
+        "notes": ""
+      },
+      "params": {
+        "target_tokens": 128
+      },
+      "metrics": {
+        "ttft_s_mean": 1.7681484999969446,
+        "ttft_s_stdev": 0.5312080055944098,
+        "ttft_s_p50": 1.60675119998632,
+        "ttft_s_p95": 2.2858777900022687,
+        "ttft_s_min": 1.3363580000004731,
+        "ttft_s_max": 2.361336300004041,
+        "ttft_s_n": 3.0,
+        "latency_s_mean": 3.326199233337926,
+        "latency_s_stdev": 0.9796034411468123,
+        "latency_s_p50": 2.993827500002226,
+        "latency_s_p95": 4.285253160010325,
+        "latency_s_min": 2.5560253000003286,
+        "latency_s_max": 4.428744900011225,
+        "latency_s_n": 3.0,
+        "decode_tps_mean": 4.723912468607925,
+        "decode_tps_stdev": 1.2094206988115028,
+        "decode_tps_p50": 5.046586117807456,
+        "decode_tps_p95": 5.670001652461385,
+        "decode_tps_min": 3.385881242815608,
+        "decode_tps_max": 5.739270045200711,
+        "decode_tps_n": 3.0,
+        "e2e_tps_mean": 2.536134991415956,
+        "e2e_tps_stdev": 0.6721435586372969,
+        "e2e_tps_p50": 2.672164645422641,
+        "e2e_tps_p95": 3.084089990793774,
+        "e2e_tps_min": 1.806380855212438,
+        "e2e_tps_max": 3.129859473612789,
+        "e2e_tps_n": 3.0,
+        "new_tokens_mean": 8.0,
+        "prompt_tokens": 128.0,
+        "peak_rss_mb": 3480.46484375,
+        "rss_delta_mb": 0.30859375,
+        "kv_cache_mb_theoretical": 3.0
+      },
+      "quality": {},
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "context",
+      "variant": "ctx-512",
+      "status": "ok",
+      "reason": "",
+      "engine": {
+        "name": "hf-fp32",
+        "backend": "transformers",
+        "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "precision": "fp32",
+        "device": "cpu",
+        "size_on_disk_bytes": 1976240795,
+        "notes": ""
+      },
+      "params": {
+        "target_tokens": 512
+      },
+      "metrics": {
+        "ttft_s_mean": 5.013150033327595,
+        "ttft_s_stdev": 1.3064238190066157,
+        "ttft_s_p50": 4.705751600005897,
+        "ttft_s_p95": 6.271850689992425,
+        "ttft_s_min": 3.887836799985962,
+        "ttft_s_max": 6.445861699990928,
+        "ttft_s_n": 3.0,
+        "latency_s_mean": 6.405691633321112,
+        "latency_s_stdev": 1.388981081404108,
+        "latency_s_p50": 6.026172599988058,
+        "latency_s_p95": 7.753104029982932,
+        "latency_s_min": 5.2459169999929145,
+        "latency_s_max": 7.944985299982363,
+        "latency_s_n": 3.0,
+        "decode_tps_mean": 5.041689702991566,
+        "decode_tps_stdev": 0.33068897293021193,
+        "decode_tps_p50": 5.154334773428082,
+        "decode_tps_p95": 5.286639024728916,
+        "decode_tps_min": 4.66939483845094,
+        "decode_tps_max": 5.301339497095675,
+        "decode_tps_n": 3.0,
+        "e2e_tps_mean": 1.2864874836180171,
+        "e2e_tps_stdev": 0.26146423082350034,
+        "e2e_tps_p50": 1.3275424603695973,
+        "e2e_tps_p95": 1.5052502271990187,
+        "e2e_tps_min": 1.0069244558599446,
+        "e2e_tps_max": 1.5249955346245099,
+        "e2e_tps_n": 3.0,
+        "new_tokens_mean": 8.0,
+        "prompt_tokens": 512.0,
+        "peak_rss_mb": 3330.27734375,
+        "rss_delta_mb": 36.3359375,
+        "kv_cache_mb_theoretical": 12.0
+      },
+      "quality": {},
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "context",
+      "variant": "ctx-1024",
+      "status": "ok",
+      "reason": "",
+      "engine": {
+        "name": "hf-fp32",
+        "backend": "transformers",
+        "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "precision": "fp32",
+        "device": "cpu",
+        "size_on_disk_bytes": 1976240795,
+        "notes": ""
+      },
+      "params": {
+        "target_tokens": 1024
+      },
+      "metrics": {
+        "ttft_s_mean": 7.94016526665655,
+        "ttft_s_stdev": 0.6125755345428733,
+        "ttft_s_p50": 8.09758089997922,
+        "ttft_s_p95": 8.422561989998211,
+        "ttft_s_min": 7.264243899990106,
+        "ttft_s_max": 8.458671000000322,
+        "ttft_s_n": 3.0,
+        "latency_s_mean": 9.532522966658385,
+        "latency_s_stdev": 0.7982016169472708,
+        "latency_s_p50": 9.569209599983878,
+        "latency_s_p95": 10.23749478998361,
+        "latency_s_min": 8.716610600007698,
+        "latency_s_max": 10.311748699983582,
+        "latency_s_n": 3.0,
+        "decode_tps_mean": 4.45128449549845,
+        "decode_tps_stdev": 0.584366867020635,
+        "decode_tps_p50": 4.756634604895817,
+        "decode_tps_p95": 4.81341094528367,
+        "decode_tps_min": 3.7774994540505435,
+        "decode_tps_max": 4.819719427548987,
+        "decode_tps_n": 3.0,
+        "e2e_tps_mean": 0.8432055792263226,
+        "e2e_tps_stdev": 0.07125955234613933,
+        "e2e_tps_p50": 0.8360147111850782,
+        "e2e_tps_p95": 0.9096106082014057,
+        "e2e_tps_min": 0.7758140964017808,
+        "e2e_tps_max": 0.9177879300921088,
+        "e2e_tps_n": 3.0,
+        "new_tokens_mean": 8.0,
+        "prompt_tokens": 1024.0,
+        "peak_rss_mb": 3398.5703125,
+        "rss_delta_mb": 105.16796875,
+        "kv_cache_mb_theoretical": 24.0
+      },
+      "quality": {},
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "context",
+      "variant": "ctx-2048",
+      "status": "ok",
+      "reason": "",
+      "engine": {
+        "name": "hf-fp32",
+        "backend": "transformers",
+        "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "precision": "fp32",
+        "device": "cpu",
+        "size_on_disk_bytes": 1976240795,
+        "notes": ""
+      },
+      "params": {
+        "target_tokens": 2048
+      },
+      "metrics": {
+        "ttft_s_mean": 13.24548796666204,
+        "ttft_s_stdev": 5.849092298994832,
+        "ttft_s_p50": 10.152647599985357,
+        "ttft_s_p95": 19.00777739000914,
+        "ttft_s_min": 9.592135599988978,
+        "ttft_s_max": 19.991680700011784,
+        "ttft_s_n": 3.0,
+        "latency_s_mean": 14.73351716666366,
+        "latency_s_stdev": 5.637790348446337,
+        "latency_s_p50": 11.906250799976988,
+        "latency_s_p95": 20.293572290003066,
+        "latency_s_min": 11.068803800008027,
+        "latency_s_max": 21.225496900005965,
+        "latency_s_n": 3.0,
+        "decode_tps_mean": 4.801878958900955,
+        "decode_tps_stdev": 0.8425206097648589,
+        "decode_tps_p50": 4.740401398167647,
+        "decode_tps_p95": 5.580149137274989,
+        "decode_tps_min": 3.99178103691497,
+        "decode_tps_max": 5.673454441620249,
+        "decode_tps_n": 3.0,
+        "e2e_tps_mean": 0.5905243834978626,
+        "e2e_tps_stdev": 0.18673763522158177,
+        "e2e_tps_p50": 0.6719159653528769,
+        "e2e_tps_p95": 0.7176683897001263,
+        "e2e_tps_min": 0.37690519273533485,
+        "e2e_tps_max": 0.7227519924053761,
+        "e2e_tps_n": 3.0,
+        "new_tokens_mean": 8.0,
+        "prompt_tokens": 2048.0,
+        "peak_rss_mb": 3500.26953125,
+        "rss_delta_mb": 134.4921875,
+        "kv_cache_mb_theoretical": 48.0
+      },
+      "quality": {},
+      "series": {},
+      "simulated": false
+    },
+    {
+      "experiment": "context",
+      "variant": "ctx-curve",
+      "status": "ok",
+      "reason": "",
+      "engine": null,
+      "params": {},
+      "metrics": {},
+      "quality": {},
+      "series": {
+        "prompt_tokens": [
+          128.0,
+          512.0,
+          1024.0,
+          2048.0
+        ],
+        "ttft_s_p50": [
+          1.60675119998632,
+          4.705751600005897,
+          8.09758089997922,
+          10.152647599985357
+        ],
+        "peak_rss_mb": [
+          3480.46484375,
+          3330.27734375,
+          3398.5703125,
+          3500.26953125
+        ]
+      },
+      "simulated": false
+    }
+  ],
+  "notes": [
+    "quantization: 289.8s wall",
+    "batching: 246.8s wall",
+    "kv_cache: 143.6s wall",
+    "speculative: 233.5s wall",
+    "context: 146.0s wall"
+  ]
+}

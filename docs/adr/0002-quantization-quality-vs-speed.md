@@ -28,3 +28,22 @@ models lose more). We need a comparison that shows both sides.
 - On the author's laptop the llama.cpp x64 wheel crashed with an illegal-instruction error under
   Windows-on-ARM x64 emulation; those rows are `not_run` with the reason, and the same suite runs
   them unchanged on any x86 machine.
+
+## Finding that changed the variant list
+The first CPU run showed PyTorch dynamic int8 (`quantize_dynamic`: int8 weights **and** int8
+activations quantized per call with a per-tensor scale) collapsing Qwen2.5-0.5B quality: perplexity
+rose about 12x and QA accuracy fell to zero. Diagnosis, all on the same 256-token sample:
+
+- keeping `lm_head` in fp32 did not fix it (`int8-dynamic-body`, still kept as an option);
+- per-channel weight scales did not fix it, and neither did switching the quantized backend
+  (x86 / fbgemm / onednn), so it is not a single-kernel bug;
+- **weight-only int8** (per-channel int8 weights, fp32 activations; `int8-weight-only`) matched fp32
+  perplexity within 0.5%.
+
+So in this setup the 8-bit weights are fine and the per-tensor dynamic *activation* quantization is
+what breaks the model. Qwen2.5 is known to have large activation outliers, which would explain this,
+but we did not verify that directly. Decision: keep `int8-dynamic` in the suite as the cautionary
+row and add `int8-weight-only`. The pure-PyTorch weight-only path dequantizes on every call, so it
+saves memory but not time. Fast weight-only int8 on CPU needs a fused kernel (llama.cpp Q8_0,
+torchao, ONNX Runtime MatMulNBits). The quality gate in a real deployment would have caught this.
+That is why the harness never reports speed without quality next to it.
