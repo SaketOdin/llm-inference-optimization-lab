@@ -9,7 +9,7 @@ Every report records the exact hardware (CPU model, cores, RAM, OS, Python build
 A CI gate checks the report is well-formed and physically sane, and refuses GPU numbers from a
 machine without a GPU.
 
-Built with AI assistance (Claude).
+Designed and directed by Saket Gupta; code largely written with Claude (AI pair-programmer).
 
 ```mermaid
 flowchart LR
