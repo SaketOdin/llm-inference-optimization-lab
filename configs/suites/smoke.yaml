@@ -1,0 +1,32 @@
+# CI smoke benchmark: tiniest model, very few tokens. Checks the harness end to end and that the
+# reports are well-formed. Numbers from this suite are NOT meant to be compared or quoted.
+name: smoke
+description: SmolLM2-135M, 8 new tokens, 2 repeats - harness check only
+seed: 1234
+warmup: 1
+repeats: 2
+max_new_tokens: 8
+base_model: HuggingFaceTB/SmolLM2-135M-Instruct
+quality:
+  qa_limit: 6
+  ppl_max_tokens: 128
+experiments:
+  quantization:
+    variants:
+      - { name: hf-fp32, kind: hf, precision: fp32 }
+      - { name: hf-int8-dynamic, kind: hf, precision: int8-dynamic }
+      - { name: gpu-bnb-nf4, kind: bnb4 }          # exercises the not_run path on CPU
+  batching:
+    batch_sizes: [1, 2]
+    sim: { n_requests: 40, arrival_rates: [1.0, 4.0], max_batch: 4, output_tokens_min: 4, output_tokens_max: 16 }
+  kv_cache:
+    system_prompt_repeat: 2
+    queries: ["Can I return an opened item?", "Do you ship internationally?"]
+    max_new_tokens: 4
+  speculative:
+    draft: HuggingFaceTB/SmolLM2-135M-Instruct     # self-speculation: plumbing check, acceptance ~100%
+    prompt_lookup_tokens: 5
+    max_new_tokens: 12
+  context:
+    lengths: [64, 128]
+    max_new_tokens: 4

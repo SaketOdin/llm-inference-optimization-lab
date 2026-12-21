@@ -1,0 +1,41 @@
+# The real CPU benchmark used for the README numbers. Takes ~10-15 minutes on a laptop.
+name: cpu-qwen0.5b
+description: Qwen2.5-0.5B-Instruct on CPU; speculative pair SmolLM2-360M (target) / 135M (draft)
+seed: 1234
+warmup: 1
+repeats: 3
+max_new_tokens: 32
+base_model: Qwen/Qwen2.5-0.5B-Instruct
+quality:
+  qa_limit: null              # all 24 bundled items
+  ppl_max_tokens: 256
+experiments:
+  quantization:
+    variants:
+      - { name: hf-fp32, kind: hf, precision: fp32 }
+      - { name: hf-bf16, kind: hf, precision: bf16 }
+      - { name: hf-int8-dynamic, kind: hf, precision: int8-dynamic }
+      # llama.cpp GGUF path (needs the [gguf] extra; recorded as not_run if the backend cannot start)
+      - { name: gguf-f16, kind: gguf, precision: F16, repo: Qwen/Qwen2.5-0.5B-Instruct-GGUF, file: qwen2.5-0.5b-instruct-fp16.gguf }
+      - { name: gguf-q8_0, kind: gguf, precision: Q8_0, repo: Qwen/Qwen2.5-0.5B-Instruct-GGUF, file: qwen2.5-0.5b-instruct-q8_0.gguf }
+      - { name: gguf-q4_k_m, kind: gguf, precision: Q4_K_M, repo: Qwen/Qwen2.5-0.5B-Instruct-GGUF, file: qwen2.5-0.5b-instruct-q4_k_m.gguf }
+      # GPU-only adapters: implemented, recorded as not_run without CUDA
+      - { name: gpu-bnb-nf4, kind: bnb4 }
+      - { name: gpu-gptq-int4, kind: gptq, precision: gptq-int4, model: Qwen/Qwen2.5-0.5B-Instruct-GPTQ-Int4 }
+      - { name: gpu-awq-int4, kind: awq, precision: awq-int4, model: Qwen/Qwen2.5-0.5B-Instruct-AWQ }
+  batching:
+    batch_sizes: [1, 2, 4, 8]
+    sim: { n_requests: 200, arrival_rates: [0.05, 0.1, 0.2, 0.4], max_batch: 8, static_timeout_s: 2.0,
+           output_tokens_min: 16, output_tokens_max: 96 }
+    vllm: { name: vllm, kind: vllm, engine_args: { enable_prefix_caching: true, max_num_seqs: 64 } }
+  kv_cache:
+    system_prompt_repeat: 6
+    max_new_tokens: 8
+  speculative:
+    target: HuggingFaceTB/SmolLM2-360M-Instruct
+    draft: HuggingFaceTB/SmolLM2-135M-Instruct
+    prompt_lookup_tokens: 10
+    max_new_tokens: 48
+  context:
+    lengths: [128, 512, 1024, 2048]
+    max_new_tokens: 8

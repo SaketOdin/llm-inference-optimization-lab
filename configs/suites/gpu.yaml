@@ -1,0 +1,23 @@
+# GPU suite - IMPLEMENTED BUT NEVER RUN by the author (no GPU available). Run on a CUDA box:
+#   pip install -e ".[ml,gpu,dev]" && lio bench --suite configs/suites/gpu.yaml --out reports/gpu
+name: gpu-qwen
+description: GPU paths - bitsandbytes NF4, GPTQ, AWQ, vLLM continuous batching + prefix caching
+seed: 1234
+warmup: 2
+repeats: 5
+max_new_tokens: 128
+base_model: Qwen/Qwen2.5-0.5B-Instruct
+experiments:
+  quantization:
+    variants:
+      - { name: gpu-bnb-nf4, kind: bnb4 }
+      - { name: gpu-gptq-int4, kind: gptq, precision: gptq-int4, model: Qwen/Qwen2.5-0.5B-Instruct-GPTQ-Int4 }
+      - { name: gpu-awq-int4, kind: awq, precision: awq-int4, model: Qwen/Qwen2.5-0.5B-Instruct-AWQ }
+      - { name: vllm-fp16, kind: vllm, engine_args: { dtype: float16 } }
+  batching:
+    batch_sizes: [1, 8, 32, 64]
+    vllm: { name: vllm, kind: vllm, engine_args: { enable_prefix_caching: true, max_num_seqs: 64 } }
+  kv_cache: { enabled: false }      # use vLLM enable_prefix_caching instead (batching.vllm)
+  speculative: { enabled: false }   # vLLM speculative_config: see docs/adr/0003
+  context:
+    lengths: [512, 2048, 8192]

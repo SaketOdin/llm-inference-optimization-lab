@@ -1,0 +1,17 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: { name: lio-server, namespace: lio }
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: lio-server }
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource: { name: cpu, target: { type: Utilization, averageUtilization: 70 } }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: { name: lio-server, namespace: lio }
+spec:
+  minAvailable: 1
+  selector: { matchLabels: { app: lio-server } }

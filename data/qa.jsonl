@@ -1,0 +1,24 @@
+{"id": "q01", "type": "fact", "question": "Which planet is known as the Red Planet?", "choices": ["Venus", "Mars", "Jupiter", "Mercury"], "answer": "B"}
+{"id": "q02", "type": "fact", "question": "What is the chemical symbol for water?", "choices": ["H2O", "CO2", "O2", "NaCl"], "answer": "A"}
+{"id": "q03", "type": "fact", "question": "How many days are in a leap year?", "choices": ["364", "365", "366", "367"], "answer": "C"}
+{"id": "q04", "type": "fact", "question": "Which gas do plants absorb from the air for photosynthesis?", "choices": ["Oxygen", "Nitrogen", "Helium", "Carbon dioxide"], "answer": "D"}
+{"id": "q05", "type": "fact", "question": "What is the largest ocean on Earth?", "choices": ["Atlantic", "Indian", "Pacific", "Arctic"], "answer": "C"}
+{"id": "q06", "type": "fact", "question": "Which language is primarily used to style web pages?", "choices": ["CSS", "SQL", "C", "Bash"], "answer": "A"}
+{"id": "q07", "type": "math", "question": "What is 7 multiplied by 8?", "choices": ["54", "56", "64", "48"], "answer": "B"}
+{"id": "q08", "type": "math", "question": "What is 15 plus 27?", "choices": ["32", "41", "42", "52"], "answer": "C"}
+{"id": "q09", "type": "math", "question": "What is half of 90?", "choices": ["40", "45", "50", "35"], "answer": "B"}
+{"id": "q10", "type": "math", "question": "What is 100 divided by 4?", "choices": ["20", "40", "25", "30"], "answer": "C"}
+{"id": "q11", "type": "math", "question": "Which number is prime?", "choices": ["9", "15", "21", "13"], "answer": "D"}
+{"id": "q12", "type": "math", "question": "What is 3 squared?", "choices": ["6", "9", "12", "27"], "answer": "B"}
+{"id": "q13", "type": "sentiment", "question": "Classify the sentiment of this review: 'The battery lasts all day and the screen is gorgeous.'", "choices": ["Positive", "Negative", "Neutral", "Unrelated"], "answer": "A"}
+{"id": "q14", "type": "sentiment", "question": "Classify the sentiment of this review: 'It broke after two days and support never replied.'", "choices": ["Positive", "Negative", "Neutral", "Unrelated"], "answer": "B"}
+{"id": "q15", "type": "sentiment", "question": "Classify the sentiment of this review: 'Absolutely love it, would buy again.'", "choices": ["Positive", "Negative", "Neutral", "Unrelated"], "answer": "A"}
+{"id": "q16", "type": "sentiment", "question": "Classify the sentiment of this review: 'Terrible fit and the fabric feels cheap.'", "choices": ["Positive", "Negative", "Neutral", "Unrelated"], "answer": "B"}
+{"id": "q17", "type": "sentiment", "question": "Classify the sentiment of this review: 'Waste of money, it stopped working immediately.'", "choices": ["Positive", "Negative", "Neutral", "Unrelated"], "answer": "B"}
+{"id": "q18", "type": "sentiment", "question": "Classify the sentiment of this review: 'Fast shipping and it works exactly as described.'", "choices": ["Positive", "Negative", "Neutral", "Unrelated"], "answer": "A"}
+{"id": "q19", "type": "topic", "question": "Which topic best fits: 'The central bank raised interest rates by a quarter point.'", "choices": ["Sports", "Finance", "Cooking", "Astronomy"], "answer": "B"}
+{"id": "q20", "type": "topic", "question": "Which topic best fits: 'The striker scored twice in the second half.'", "choices": ["Sports", "Finance", "Cooking", "Astronomy"], "answer": "A"}
+{"id": "q21", "type": "topic", "question": "Which topic best fits: 'Whisk the eggs, then fold in the flour slowly.'", "choices": ["Sports", "Finance", "Cooking", "Astronomy"], "answer": "C"}
+{"id": "q22", "type": "topic", "question": "Which topic best fits: 'The telescope captured a new image of a distant galaxy.'", "choices": ["Sports", "Finance", "Cooking", "Astronomy"], "answer": "D"}
+{"id": "q23", "type": "fact", "question": "What is the freezing point of water in degrees Celsius?", "choices": ["0", "32", "100", "-10"], "answer": "A"}
+{"id": "q24", "type": "fact", "question": "Which animal is a mammal?", "choices": ["Shark", "Eagle", "Dolphin", "Frog"], "answer": "C"}

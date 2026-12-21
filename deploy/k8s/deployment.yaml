@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: lio-server, namespace: lio }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: lio-server } }
+  template:
+    metadata:
+      labels: { app: lio-server }
+      annotations: { prometheus.io/scrape: "true", prometheus.io/port: "8000", prometheus.io/path: /metrics }
+    spec:
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: server
+          image: ghcr.io/saketodin/llm-inference-optimization-lab:latest
+          ports: [{ containerPort: 8000 }]
+          envFrom: [{ configMapRef: { name: lio-config } }]
+          env: [{ name: HF_HOME, value: /models/hf }]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          volumeMounts:
+            - { name: models, mountPath: /models }
+            - { name: tmp, mountPath: /tmp }
+          resources:
+            requests: { cpu: "2", memory: 3Gi }     # 0.5B model: ~1-2 GB RSS depending on precision
+            limits: { cpu: "2", memory: 4Gi }
+          startupProbe: { httpGet: { path: /readyz, port: 8000 }, periodSeconds: 10, failureThreshold: 30 }
+          readinessProbe: { httpGet: { path: /readyz, port: 8000 }, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /healthz, port: 8000 }, periodSeconds: 10 }
+      volumes:
+        - name: models
+          emptyDir: { sizeLimit: 5Gi }   # swap for a PVC / pre-baked image to avoid downloads on start
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata: { name: lio-server, namespace: lio }
+spec:
+  selector: { app: lio-server }
+  ports: [{ port: 80, targetPort: 8000 }]

@@ -1,0 +1,87 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-inference-optimization-lab"
+version = "0.1.0"
+description = "Reproducible CPU-first benchmarking harness for LLM inference optimizations (quantization, batching, KV/prefix caching, speculative decoding, context length) with a quality + cost model."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+# Core deps are light: the cost model, report writer, gate, batching simulator and the
+# serving layer (with the fake engine) all work without torch.
+dependencies = [
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "pyyaml>=6.0",
+    "structlog>=24.4",
+    "prometheus-client>=0.21",
+    "psutil>=6.0",
+    "matplotlib>=3.9",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+# Real CPU measurements. In CI install CPU torch first from the PyTorch CPU index:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+ml = [
+    "torch>=2.4",
+    "transformers>=4.46",
+    "accelerate>=1.0",
+]
+# llama.cpp GGUF path. Prebuilt CPU wheels:
+#   pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+gguf = ["llama-cpp-python>=0.3", "huggingface-hub>=0.26"]
+# GPU-only paths. Implemented as adapters, NOT run in this repo's CI or on the author's laptop.
+gpu = ["bitsandbytes>=0.44", "vllm>=0.6", "auto-gptq>=0.7", "autoawq>=0.2"]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "types-PyYAML>=6.0",
+    "types-psutil>=6.0",
+]
+
+[project.scripts]
+lio = "lio.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["lio"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+markers = [
+    "ml: needs torch + transformers and a cached tiny model (deselect with -m 'not ml')",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+extend-exclude = ["reports", "runs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+check_untyped_defs = true
+disallow_incomplete_defs = true
+no_implicit_optional = true
+
+# Treat the ML stack as untyped so mypy gives the same answer whether or not
+# torch/transformers/llama_cpp are installed (CI lint job runs without them).
+[[tool.mypy.overrides]]
+module = ["torch", "torch.*", "transformers", "transformers.*", "accelerate", "accelerate.*",
+          "llama_cpp", "llama_cpp.*", "vllm", "vllm.*", "bitsandbytes", "bitsandbytes.*",
+          "huggingface_hub", "huggingface_hub.*", "matplotlib", "matplotlib.*"]
+follow_imports = "skip"
+follow_imports_for_stubs = true

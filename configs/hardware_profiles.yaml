@@ -1,0 +1,31 @@
+# Hardware profiles for the cost model (lio cost).
+#
+# ALL PRICES ARE ILLUSTRATIVE PLACEHOLDERS - replace them with your provider's current prices.
+#
+# source: measured -> throughput comes from a benchmark report run on THAT hardware.
+#         assumed  -> throughput is a number you type in (assumed_tps); rows are labelled "assumed".
+#                     Use this for GPUs until you have run configs/suites/gpu.yaml on one.
+profiles:
+  - name: this-laptop
+    source: measured
+    hourly_usd: 0.17          # e.g. a ~$1500 laptop amortised over 3 years at 8 h/day
+    utilization: 0.5          # fraction of each hour actually serving tokens
+    notes: amortised hardware cost only; ignores power and your time
+
+  - name: cloud-cpu-8vcpu
+    source: assumed
+    hourly_usd: 0.35          # placeholder
+    assumed_tps: 25           # placeholder: run the cpu suite on that VM to replace it
+    utilization: 0.6
+
+  - name: gpu-24gb-class
+    source: assumed
+    hourly_usd: 0.80          # placeholder
+    assumed_tps: 1500         # placeholder aggregate throughput with continuous batching (NOT measured)
+    utilization: 0.6
+
+  - name: gpu-80gb-class
+    source: assumed
+    hourly_usd: 3.00          # placeholder
+    assumed_tps: 5000         # placeholder (NOT measured)
+    utilization: 0.6
