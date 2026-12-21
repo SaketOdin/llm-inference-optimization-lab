@@ -17,4 +17,6 @@ jobs:
       - uses: devcontainers/ci@v0.3
         with:
           push: never
-          runCmd: "pytest -q"
+          # Model-download tests run in ci.yml (with a Hugging Face cache); anonymous downloads from
+          # shared runners get rate-limited (HTTP 429), so this check covers the environment only.
+          runCmd: "pytest -q -m \"not ml\""
