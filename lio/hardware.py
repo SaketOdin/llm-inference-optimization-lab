@@ -30,7 +30,7 @@ TRACKED_LIBS = (
 def _cpu_model() -> str:
     system = platform.system()
     try:
-        if system == "Windows":
+        if sys.platform == "win32":  # sys.platform (not platform.system) so mypy skips this on Linux
             import winreg
 
             key = winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0")
@@ -90,7 +90,7 @@ _IMAGE_FILE_MACHINE = {0x8664: "AMD64", 0xAA64: "ARM64", 0x014C: "X86"}
 
 def native_machine() -> str:
     """The host CPU architecture, even when this process runs under emulation (Windows-on-ARM)."""
-    if platform.system() == "Windows":
+    if sys.platform == "win32":  # lets mypy skip the Windows-only ctypes API on Linux
         try:
             import ctypes
             from ctypes import wintypes
